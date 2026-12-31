@@ -1,0 +1,53 @@
+name: Publish HTML games
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+concurrency:
+  group: html-games-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Prepare both games
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p site/muffin-quest
+          cp index.html site/
+          cp -R duck-lake site/
+          asset=$(awk '{print $2}' muffin-quest/release.sha256)
+          [[ "$asset" =~ ^muffin-quest-web-([0-9]+\.[0-9]+\.[0-9]+)\.zip$ ]]
+          gh release download "muffin-quest-v${BASH_REMATCH[1]}" --repo "$GITHUB_REPOSITORY" --pattern "$asset"
+          sha256sum --check muffin-quest/release.sha256
+          unzip -q "$asset" -d site/muffin-quest
+          test -s site/duck-lake/index.html
+          test -s site/muffin-quest/sw.js
+          grep -q 'name="ue-sw-isolation" content="1"' site/muffin-quest/index.html
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

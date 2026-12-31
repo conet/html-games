@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duck Lake &amp; Muffin Quest</title>
+<style>
+* { box-sizing: border-box }
+body { margin: 0; min-height: 100svh; display: grid; place-items: center; padding: 2rem 1.25rem;
+  background: #102821; color: #fff3d4; font-family: system-ui, sans-serif }
+main { width: min(100%, 46rem) }
+h1 { margin: 0 0 1.5rem; font-size: clamp(2rem, 6vw, 3.2rem); letter-spacing: -.05em }
+nav { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 17rem),1fr)); gap: 1.3rem }
+a { background: #ffefd0; color: #15362b; padding: 1.35rem; border-radius: 1rem; text-decoration: none;
+  font-size: 1.5rem; font-weight: 750; box-shadow: 0 .35rem #958260; transition: transform .18s }
+a:hover { transform: translateY(-4px) }
+a:focus-visible { outline: 4px solid #ffbd51; outline-offset: 6px }
+svg { width: 100%; display: block; margin-bottom: 1.2rem; border-radius: .55rem; background: #96d5dc }
+a:last-child svg { background: #fec476 }
+span { float: right }
+</style>
+</head>
+<body>
+<main>
+  <h1>Choose a game</h1>
+  <nav aria-label="Games">
+    <a href="./duck-lake/">
+      <svg viewBox="0 0 80 38" aria-hidden="true" shape-rendering="crispEdges">
+        <path fill="#fff1bc" d="M56 5h8v2h2v8H54V7h2z"/>
+        <path fill="#508968" d="M0 10h5v3h4v3h13v-3h6v5h23v-3h10v-3h11V8h8v15H0z"/>
+        <path fill="#388a98" d="M0 19h80v19H0z"/>
+        <path fill="#c7ede2" d="M5 24h12v1H5zm14 7h8v1h-8zm37-6h15v1H56zm-6 7h11v1H50zm-19-3h16v1H31z"/>
+        <path fill="#16382e" d="M40 8h9v2h2v5h-2v7h-3v4H29v-3h-3v-6h5v2h7v-9h2z"/>
+        <path fill="#fff4d4" d="M28 19h2v2h8v-3h9v4h-3v2H31v-2h-3z"/>
+        <path fill="#b7814c" d="M31 20h8v3h-8z"/>
+        <path fill="#ffc65b" d="M50 14h6v2h-6zM46 11h2v2h-2z"/>
+      </svg>
+      Duck Lake <span aria-hidden="true">→</span>
+    </a>
+    <a href="./muffin-quest/">
+      <svg viewBox="0 0 80 38" aria-hidden="true" shape-rendering="crispEdges">
+        <path fill="#d77c50" d="M0 28 16 10l16 18L57 9l23 18v11H0z"/>
+        <path fill="#7e4652" d="M0 22 17 33l12-10 15 8 19-9 5 2 12-10v24H0z"/>
+        <path fill="#603726" d="M30 4l6 4 4-6 4 6 6-4-1 10h3v3h2v7h-3v3h-2v7H31v-7h-2v-3h-3v-7h2v-3h3z"/>
+        <path fill="#c5783d" d="M33 25h14v7H33z"/>
+        <path fill="#f3b35b" d="M32 13h16v3h3v2h1v5h-3v2H31v-2h-3v-5h2v-2h2z"/>
+        <path fill="#ffe064" d="M32 7l4 4 4-6 4 6 4-4-1 6H33z"/>
+        <path fill="#492d26" d="M33 16h2v2h-2zm12 0h2v2h-2zm-9 3h2v2h-2zm6 0h2v2h-2zm-4 2h4v1h-4z"/>
+      </svg>
+      Muffin Quest <span aria-hidden="true">→</span>
+    </a>
+  </nav>
+</main>
+</body>
+</html>
